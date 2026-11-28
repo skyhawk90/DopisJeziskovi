@@ -407,7 +407,7 @@ footer p { margin: 0; }
           </div>
           <p class="datum" id="datum"></p>
           <p class="osloveni">Milý Ježíšku,</p>
-          <p id="uvodni-text">letos jsem se moc snažil být hodný. Pomáhal jsem doma, krmil ptáčky na krmítku a skoro vždycky si uklidil pokoj. Jestli to půjde, moc bych si přál:</p>
+          <p id="uvodni-text">letos jsem byl hodný. Opravil jsem, co se doma rozbilo, nic jsem nepřipálil a skoro vždycky jsem po sobě uklidil pracovní stůl. Aby se mi v dílně dařilo ještě líp, moc bych si přál:</p>
           <ol class="prani" id="prani"></ol>
           <p id="zaverecny-text">Děkuju Ti za všechno a přeju Tobě i andělům krásné Vánoce. Nechám Ti za oknem vánočku.</p>
           <p class="podpis">Tvůj <span id="podpis"></span></p>
@@ -535,11 +535,12 @@ const DOPIS = {
   podpis: "kamarád",        // jméno pod dopisem, např. "Matýsek"
   // dulezitost: 1–3 hvězdičky, odkaz a poznamka jsou nepovinné
   darky: [
-    { nazev: "Sáňky, co pořádně jedou", poznamka: "nejlíp červené", dulezitost: 3 },
-    { nazev: "Velkou stavebnici s hradem", dulezitost: 3 },
-    { nazev: "Knížku o vesmíru a planetách", dulezitost: 2 },
-    { nazev: "Teplé rukavice na koulování", dulezitost: 2 },
-    { nazev: "Hromadu sněhu na Štědrý den", poznamka: "aby šel postavit sněhulák", dulezitost: 1 },
+    { nazev: "Pinecil V2", poznamka: "chytrá mini přenosná páječka", odkaz: "https://rpishop.cz/634766/pinecil-chytra-mini-prenosna-pajecka-v2/" },
+    { nazev: "Kleště půlkulaté s prodlouženými čelistmi Knipex 140 mm", odkaz: "https://www.knipex-eshop.cz/kleste-s-prodlouzenymi-celistmi/kleste-pulkulate-s-prodlouzenymi-celistmi-knipex-140mm-140-mm" },
+    { nazev: "Polymaker PolyDryer", poznamka: "sušička filamentu", odkaz: "https://www.filamenthouse.cz/p/polymaker-polydryer" },
+    { nazev: "BIHUI BPG22", odkaz: "https://www.fachos.cz/ostatni-pomucky-pro-obkladace/bihui-bpg22/" },
+    { nazev: "Třetí ruka, držák pro pájení ZD\u201111M", odkaz: "https://pajtech.cz/tet-ruka-drk-pro-pjen-zd-11m-1-p-37388.html" },
+    { nazev: "Dlouhé zahnuté kleště Xytronic AX105", odkaz: "https://pajtech.cz/dlouh-zahnut-klet-xytronic-ax105-p-1863.html" },
   ],
 };
 /* ========================================================= */
@@ -567,7 +568,7 @@ const DOPIS = {
     li.appendChild(btn);
     if (d.odkaz) {
       const a = document.createElement("a"); a.href = d.odkaz; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "ukázka"; a.style.gridColumn = "2"; a.style.fontSize = ".8em";
+      a.textContent = "kde to mají ↗"; a.style.gridColumn = "2"; a.style.fontSize = ".8em"; a.style.justifySelf = "start";
       li.appendChild(a);
     }
     btn.addEventListener("click", (e) => {
