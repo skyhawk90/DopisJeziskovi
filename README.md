@@ -1,11 +1,11 @@
 # Dopis Ježíškovi
 
 Jednostránkový vánoční dopis: interaktivní sněžení, seznam přání na linkovaném papíře,
-krájení jablka, lodičky ze skořápek a zlaté prasátko. Všechno je v jediném souboru `index.html`.
+krájení jablka, lodičky ze skořápek a zlaté prasátko. Všechno je v jediném souboru `public/index.html`.
 
 ## Úprava seznamu dárků
 
-V `index.html` najdi blok `TADY SI UPRAV DOPIS` (na začátku `<script>`) a uprav pole `darky`:
+V `public/index.html` najdi blok `TADY SI UPRAV DOPIS` (na začátku `<script>`) a uprav pole `darky`:
 
 ```js
 { nazev: "Sáňky", poznamka: "nejlíp červené", dulezitost: 3, odkaz: "https://..." }
@@ -13,12 +13,15 @@ V `index.html` najdi blok `TADY SI UPRAV DOPIS` (na začátku `<script>`) a upra
 
 `poznamka`, `odkaz` a `dulezitost` (1–3 hvězdičky) jsou nepovinné. Jméno pod dopisem je v `podpis`.
 
-## Nasazení na Cloudflare Pages
+## Nasazení na Cloudflare
 
-**Nejrychleji (bez instalace):** Cloudflare dashboard → Workers & Pages → Create → Pages →
-*Upload assets* → přetáhni složku s `index.html` → Deploy.
+**Workers (z GitHubu):** Workers & Pages → Create → Workers → Import a repository → tento repozitář.
+Build command nech prázdný, deploy command `npx wrangler deploy`, root directory `/`.
+Název Workeru musí odpovídat `name` ve `wrangler.jsonc` (`dopis-jeziskovi`).
 
-**Z GitHubu:** Pages → *Connect to Git* → vyber tento repozitář. Framework preset: *None*,
-build command nech prázdný, output directory `/`.
+**Pages (z GitHubu):** Pages → Connect to Git. Framework preset *None*, build command prázdný,
+output directory `public`.
 
-**Přes Wrangler:** `npx wrangler pages deploy . --project-name dopis-jeziskovi`
+**Ručně:** Pages → Upload assets → přetáhni složku `public`.
+
+**Z příkazové řádky:** `npx wrangler deploy`
