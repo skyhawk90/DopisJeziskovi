@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dopis Ježíškovi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dopis Ježíškovi se seznamem přání, sněžením a českými vánočními zvyky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Caveat:wght@500;700&family=Yeseva+One&display=swap">
+<style>
+/* Layout: zimní noc za oknem, uprostřed linkovaný školní papír s dopisem, pod ním české zvyky jako malé hry. */
+:root {
+  --noc: #0d1830;
+  --noc-2: #1a2b52;
+  --noc-3: #2c4277;
+  --snih: #f2f5fb;
+  --snih-tlumeny: #b9c5de;
+  --zlato: #e6b850;
+  --zlato-svetle: #f6d98c;
+  --cervena: #c0282f;
+  --cervena-tmava: #8e1a20;
+  --papir: #fbfaf5;
+  --linka: #c4d3ea;
+  --okraj: #e07a7a;
+  --inkoust: #1c2f6e;
+  --pernik: #8a4b22;
+
+  --f-display: "Yeseva One", "Georgia", serif;
+  --f-ruka: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --f-text: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--noc) 0%, var(--noc-2) 55%, var(--noc-3) 100%) fixed, var(--noc);
+  color: var(--snih);
+  font-family: var(--f-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+img, svg, canvas { max-width: 100%; }
+[hidden] { display: none !important; }
+
+#snih {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.obal {
+  position: relative; z-index: 1;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sirka { max-width: 760px; margin-inline: auto; }
+
+/* ---------- Úvod ---------- */
+.uvod {
+  position: relative;
+  text-align: center;
+  padding-block: clamp(3.5rem, 10vh, 6rem) 0;
+}
+.uvod .nadpis-maly {
+  font-family: var(--f-text);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: .8rem;
+  color: var(--zlato-svetle);
+  margin: 0 0 .75rem;
+}
+.uvod h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 5.2rem);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 0 30px rgba(246, 217, 140, .25);
+}
+.uvod h1 em { font-style: normal; color: var(--zlato); }
+.odpocet {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: .35rem .6rem;
+  margin: 1.4rem auto 0;
+  padding: .55rem 1.1rem;
+  border: 1px solid rgba(230, 184, 80, .45);
+  border-radius: 999px;
+  background: rgba(13, 24, 48, .55);
+  font-size: 1rem;
+  color: var(--snih-tlumeny);
+}
+.odpocet strong {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: 1.6rem; color: var(--zlato);
+  font-variant-numeric: tabular-nums;
+}
+.napoveda { margin: .9rem 0 0; font-size: .9rem; color: var(--snih-tlumeny); }
+
+.pernicky {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  pointer-events: none;
+}
+.pernicek { width: clamp(54px, 11vw, 92px); transform-origin: 50% 0; animation: houpani 5s ease-in-out infinite; }
+.pernicek:nth-child(2) { animation-delay: -2.2s; }
+.pernicek .provazek { stroke: var(--cervena); stroke-width: 2; }
+@keyframes houpani { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+#vesnice { display: block; width: 100%; height: clamp(150px, 26vw, 240px); margin-top: 1.5rem; }
+
+/* lidový ornament jako předěl */
+.ornament {
+  height: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Cg fill='%23c0282f'%3E%3Cpath d='M26 3c3 4 7 6 7 10a7 7 0 0 1-14 0c0-4 4-6 7-10z'/%3E%3Ccircle cx='6' cy='13' r='3'/%3E%3Ccircle cx='46' cy='13' r='3'/%3E%3C/g%3E%3Cg fill='none' stroke='%23e6b850' stroke-width='1.6'%3E%3Cpath d='M10 13c4-6 7-6 9-2M42 13c-4-6-7-6-9-2M10 13c4 6 7 6 9 2M42 13c-4 6-7 6-9 2'/%3E%3C/g%3E%3Ccircle cx='26' cy='13' r='2' fill='%23f6d98c'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: .9;
+}
+
+/* ---------- Dopis ---------- */
+.dopis-sekce { padding-block: 3rem 2rem; position: relative; }
+.dopis-scena { position: relative; min-height: 200px; }
+
+.dopis {
+  position: relative;
+  background-color: var(--papir);
+  background-image:
+    linear-gradient(90deg, transparent 0 3.1rem, var(--okraj) 3.1rem 3.2rem, transparent 3.2rem),
+    repeating-linear-gradient(180deg, transparent 0 2.15rem, var(--linka) 2.15rem calc(2.15rem + 1px));
+  background-position: 0 0, 0 1.2rem;
+  color: var(--inkoust);
+  font-family: var(--f-ruka);
+  font-size: clamp(1.35rem, 4.2vw, 1.6rem);
+  line-height: 2.15rem;
+  padding: 2.4rem clamp(1.1rem, 4vw, 2.5rem) 2.6rem 4rem;
+  border-radius: 3px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.08);
+  transform: rotate(-.6deg);
+  transition: transform .9s cubic-bezier(.6,-0.2,.4,1), opacity .9s ease;
+}
+.dopis::before {
+  /* děrování do kroužkového bloku */
+  content: ""; position: absolute; left: 1.05rem; top: 2rem; bottom: 2rem; width: 14px;
+  background: radial-gradient(circle, var(--noc-2) 0 5px, transparent 6px) 0 0 / 14px 5.4rem repeat-y;
+  opacity: .9;
+}
+.dopis p { margin: 0 0 2.15rem; }
+.dopis .osloveni { font-size: 1.25em; font-weight: 700; }
+.dopis .podpis { text-align: right; margin: 0; }
+.datum { text-align: left; margin: 0 0 1rem !important; font-size: .9em; padding-right: 90px; }
+
+.prani { list-style: none; margin: 0 0 2.15rem; padding: 0; }
+.prani li {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0 .5rem;
+  align-items: start;
+  margin: 0;
+  min-width: 0;
+}
+.prani button.polozka {
+  all: unset;
+  display: contents;
+  cursor: pointer;
+}
+.prani .cislo { color: var(--cervena); font-weight: 700; }
+.prani .nazev { min-width: 0; overflow-wrap: anywhere; }
+.prani .poznamka { display: block; font-size: .82em; color: #4f5e8c; line-height: 2.15rem; }
+.prani a { color: var(--cervena-tmava); }
+.prani .hvezdy { color: var(--zlato); letter-spacing: .05em; white-space: nowrap; font-family: var(--f-text); font-size: .9rem; line-height: 2.15rem; }
+.prani li.svitici .nazev { animation: zablesk 1.1s ease; }
+@keyframes zablesk {
+  0% { color: var(--inkoust); text-shadow: none; }
+  30% { color: #a06a00; text-shadow: 0 0 12px rgba(230,184,80,.9); }
+  100% { color: var(--inkoust); text-shadow: none; }
+}
+.prani .polozka:focus-visible + * , .prani li:focus-within { outline: none; }
+.prani li:focus-within .nazev { text-decoration: underline wavy var(--zlato); }
+
+.razitko {
+  position: absolute; right: clamp(.8rem, 3vw, 1.8rem); top: 1.6rem;
+  width: 74px; height: 88px;
+  background: var(--cervena);
+  color: var(--papir);
+  display: grid; place-items: center;
+  font-family: var(--f-display); font-size: .7rem; text-align: center; line-height: 1.1;
+  transform: rotate(5deg);
+  border: 4px dotted var(--papir);
+  outline: 2px solid var(--cervena);
+  box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+.razitko svg { width: 40px; height: 40px; }
+
+.obalka {
+  position: absolute; left: 50%; top: 40%;
+  width: min(320px, 80%); aspect-ratio: 1.6;
+  transform: translate(-50%, -50%) scale(.6);
+  opacity: 0;
+  pointer-events: none;
+}
+.obalka svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+
+.dopis-sekce.odeslano .dopis { transform: scale(.35) rotate(8deg); opacity: 0; }
+.dopis-sekce.odeslano .obalka { animation: odlet 2.8s 0.7s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes odlet {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(0); }
+  20%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+  45%  { opacity: 1; transform: translate(-50%, -60%) scale(1) rotate(3deg); }
+  100% { opacity: 0; transform: translate(40%, -170%) scale(.25) rotate(25deg); }
+}
+.po-odeslani {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-family: var(--f-ruka);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  color: var(--zlato-svetle);
+  line-height: 1.3;
+}
+.po-odeslani p { margin: 0 0 1rem; }
+
+.akce { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 2rem; }
+.tlacitko {
+  appearance: none; border: 0; cursor: pointer;
+  font-family: var(--f-text); font-weight: 700; font-size: 1rem;
+  padding: .85rem 1.5rem;
+  border-radius: 999px;
+  background: var(--cervena);
+  color: var(--snih);
+  box-shadow: 0 6px 0 var(--cervena-tmava), 0 10px 24px rgba(0,0,0,.35);
+  transition: transform .12s ease, box-shadow .12s ease, background .2s;
+}
+.tlacitko:hover { background: #d0333a; }
+.tlacitko:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--cervena-tmava), 0 4px 10px rgba(0,0,0,.3); }
+.tlacitko.druhotne { background: transparent; color: var(--zlato-svetle); box-shadow: inset 0 0 0 1.5px var(--zlato); }
+.tlacitko.druhotne:hover { background: rgba(230,184,80,.12); }
+.tlacitko:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--zlato-svetle); outline-offset: 3px; }
+
+/* ---------- Zvyky ---------- */
+.zvyky { padding-block: 3rem 2rem; }
+.zvyky h2 {
+  font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  text-align: center; margin: 0 0 .4rem; text-wrap: balance;
+}
+.zvyky .podnadpis { text-align: center; color: var(--snih-tlumeny); margin: 0 auto 2rem; max-width: 52ch; }
+.mrizka { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.25rem; }
+.zvyk {
+  background: rgba(13, 24, 48, .72);
+  border: 1px solid rgba(185, 197, 222, .18);
+  border-radius: 18px;
+  padding: 1.4rem;
+  display: flex; flex-direction: column; gap: .9rem;
+  min-width: 0;
+  backdrop-filter: blur(3px);
+}
+.zvyk h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.4rem; margin: 0; color: var(--zlato-svetle); }
+.zvyk p { margin: 0; color: var(--snih-tlumeny); font-size: .98rem; }
+.zvyk .vysledek { min-height: 2.6em; color: var(--snih); font-family: var(--f-ruka); font-size: 1.45rem; line-height: 1.2; }
+.zvyk .tlacitko { align-self: flex-start; }
+
+.jablko-scena { position: relative; height: 170px; display: grid; place-items: center; cursor: pointer; }
+.jablko-scena svg { width: 100%; height: 100%; overflow: visible; }
+.pulka { transition: transform 1s cubic-bezier(.3,1.4,.5,1), opacity .4s; }
+.cele { transition: opacity .25s, transform .25s; transform-origin: 160px 85px; }
+.jablko-scena.rozkrojeno .cele { opacity: 0; transform: scale(1.08); }
+.jablko-scena:not(.rozkrojeno) .pulka { opacity: 0; transform: translateX(0); }
+.jablko-scena.rozkrojeno .pulka.leva { opacity: 1; transform: translateX(-62px) rotate(-8deg); }
+.jablko-scena.rozkrojeno .pulka.prava { opacity: 1; transform: translateX(62px) rotate(8deg); }
+.pulka { transform-box: fill-box; transform-origin: center; }
+.noz { transition: transform .35s ease-in, opacity .3s; transform: translateY(-90px); opacity: 0; }
+.jablko-scena.krajim .noz { transform: translateY(40px); opacity: 1; }
+
+.lavor {
+  position: relative; height: 190px; border-radius: 50% / 46%;
+  background:
+    radial-gradient(ellipse at 50% 40%, #3f6aa8 0%, #23467e 55%, #16305c 100%);
+  box-shadow: inset 0 0 0 10px #c9d2e3, inset 0 0 0 13px #93a2bf, inset 0 14px 30px rgba(0,0,0,.45), 0 10px 25px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+.lavor::after {
+  content: ""; position: absolute; inset: 14px; border-radius: inherit;
+  background: repeating-radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.05) 0 6px, transparent 6px 14px);
+  animation: vlnky 6s linear infinite; pointer-events: none;
+}
+@keyframes vlnky { to { transform: scale(1.12); opacity: .6; } }
+.lodicka { position: absolute; width: 38px; height: 46px; margin: -30px 0 0 -19px; will-change: transform; }
+.lodicka svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.plamen { transform-origin: 19px 14px; animation: plapolani .35s ease-in-out infinite alternate; }
+@keyframes plapolani { from { transform: scaleY(1) skewX(-4deg); } to { transform: scaleY(1.15) skewX(5deg); } }
+
+/* ---------- Prasátko, ovládání, toast ---------- */
+#prasatko {
+  position: fixed; z-index: 3; top: 18vh; left: 0;
+  width: 88px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer;
+  filter: drop-shadow(0 0 14px rgba(246,217,140,.85));
+  transform: translateX(-120px);
+}
+#prasatko svg { width: 100%; height: 100%; }
+#prasatko.leti { animation: let-prasatka 14s linear forwards; }
+@keyframes let-prasatka {
+  0% { transform: translate(-120px, 0); }
+  25% { transform: translate(25vw, -20px); }
+  50% { transform: translate(50vw, 12px); }
+  75% { transform: translate(75vw, -16px); }
+  100% { transform: translate(calc(100vw + 120px), 0); }
+}
+
+.ovladani {
+  position: fixed; z-index: 4;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: .6rem;
+  padding: .45rem .8rem;
+  border-radius: 999px;
+  background: rgba(13, 24, 48, .82);
+  border: 1px solid rgba(185, 197, 222, .25);
+  font-size: .85rem; color: var(--snih-tlumeny);
+  backdrop-filter: blur(6px);
+}
+.ovladani label { display: flex; align-items: center; gap: .4rem; }
+.ovladani input[type="range"] { width: 90px; accent-color: var(--zlato); }
+.ovladani button {
+  appearance: none; border: 0; background: none; color: var(--snih); cursor: pointer;
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+}
+.ovladani button:hover { background: rgba(255,255,255,.08); }
+.ovladani svg { width: 18px; height: 18px; }
+
+#toast {
+  position: fixed; z-index: 5; left: 50%; top: calc(16px + env(safe-area-inset-top, 0px));
+  transform: translate(-50%, -150%);
+  max-width: min(92vw, 460px);
+  padding: .8rem 1.2rem;
+  background: var(--zlato); color: var(--noc);
+  border-radius: 14px; font-weight: 700; text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,.4);
+  transition: transform .45s cubic-bezier(.3,1.4,.5,1);
+}
+#toast.vidim { transform: translate(-50%, 0); }
+
+footer {
+  text-align: center; padding-block: 3rem calc(5rem + env(safe-area-inset-bottom, 0px));
+  color: var(--snih-tlumeny);
+}
+footer .velke { font-family: var(--f-display); font-size: clamp(1.6rem, 5vw, 2.3rem); color: var(--snih); margin: 0 0 .3rem; }
+footer p { margin: 0; }
+
+@media (max-width: 480px) {
+  .dopis { padding-left: 3.4rem; background-image:
+    linear-gradient(90deg, transparent 0 2.6rem, var(--okraj) 2.6rem 2.7rem, transparent 2.7rem),
+    repeating-linear-gradient(180deg, transparent 0 2.15rem, var(--linka) 2.15rem calc(2.15rem + 1px)); }
+  .dopis::before { left: .7rem; }
+  .razitko { width: 58px; height: 70px; top: 1rem; }
+  .razitko svg { width: 30px; height: 30px; }
+  .ovladani input[type="range"] { width: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="snih" aria-hidden="true"></canvas>
+
+<div class="obal">
+  <header class="uvod sirka">
+    <div class="pernicky" aria-hidden="true">
+      <svg class="pernicek" viewBox="0 0 80 120"><line class="provazek" x1="40" y1="0" x2="40" y2="34"/><path d="M40 112C14 90 4 74 4 56a18 18 0 0 1 36-8 18 18 0 0 1 36 8c0 18-10 34-36 56z" fill="#8a4b22"/><path d="M40 103C19 85 11 72 11 57a12 12 0 0 1 24-4l5 8 5-8a12 12 0 0 1 24 4c0 15-8 28-29 46z" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="40" cy="70" r="4" fill="#c0282f"/><circle cx="28" cy="60" r="2.4" fill="#fff"/><circle cx="52" cy="60" r="2.4" fill="#fff"/></svg>
+      <svg class="pernicek" viewBox="0 0 80 120"><line class="provazek" x1="40" y1="0" x2="40" y2="26"/><path d="M40 26l10 26 28 1-22 17 8 27-24-16-24 16 8-27L2 53l28-1z" fill="#8a4b22"/><path d="M40 38l6 17 18 1-14 11 5 17-15-10-15 10 5-17-14-11 18-1z" fill="none" stroke="#fff" stroke-width="2.2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="40" cy="62" r="3.5" fill="#c0282f"/></svg>
+    </div>
+
+    <p class="nadpis-maly">Dopis za okno · Vánoce <span id="rok">2026</span></p>
+    <h1>Milý <em>Ježíšku</em></h1>
+    <div class="odpocet" id="odpocet" aria-live="polite">
+      <span>do Štědrého večera zbývá</span><strong id="dny">–</strong><span id="dny-slovo">dní</span>
+    </div>
+    <p class="napoveda">Pohni myší nebo prstem a vítr zafouká. Ťukni do nebe a vyletí sníh.</p>
+    <canvas id="vesnice" aria-hidden="true"></canvas>
+  </header>
+</div>
+
+<div class="ornament" aria-hidden="true"></div>
+
+<div class="obal">
+  <main>
+    <section class="dopis-sekce sirka" id="dopis-sekce" aria-labelledby="dopis-nadpis">
+      <h2 id="dopis-nadpis" hidden>Dopis</h2>
+      <div class="dopis-scena">
+        <article class="dopis" id="dopis">
+          <div class="razitko" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 40 40"><path d="M20 4l3.5 10.5H34l-8.5 6.4 3.3 10.6L20 25l-8.8 6.5 3.3-10.6L6 14.5h10.5z" fill="#f6d98c"/></svg>
+              <div>Nebeská<br>pošta</div>
+            </div>
+          </div>
+          <p class="datum" id="datum"></p>
+          <p class="osloveni">Milý Ježíšku,</p>
+          <p id="uvodni-text">letos jsem se moc snažil být hodný. Pomáhal jsem doma, krmil ptáčky na krmítku a skoro vždycky si uklidil pokoj. Jestli to půjde, moc bych si přál:</p>
+          <ol class="prani" id="prani"></ol>
+          <p id="zaverecny-text">Děkuju Ti za všechno a přeju Tobě i andělům krásné Vánoce. Nechám Ti za oknem vánočku.</p>
+          <p class="podpis">Tvůj <span id="podpis"></span></p>
+        </article>
+
+        <div class="obalka" aria-hidden="true">
+          <svg viewBox="0 0 320 200">
+            <rect x="4" y="4" width="312" height="192" rx="8" fill="#f4ecdb"/>
+            <path d="M4 12l156 102L316 12" fill="none" stroke="#d9cdb4" stroke-width="4"/>
+            <path d="M4 196l118-86M316 196L198 110" stroke="#e2d7c0" stroke-width="3"/>
+            <circle cx="160" cy="112" r="20" fill="#c0282f"/>
+            <path d="M160 100l3.5 8 8.5.5-6.6 5.4 2.2 8.3-7.6-4.7-7.6 4.7 2.2-8.3-6.6-5.4 8.5-.5z" fill="#f6d98c"/>
+          </svg>
+        </div>
+
+        <div class="po-odeslani" id="po-odeslani" hidden>
+          <p>Dopis leží za oknem.</p>
+          <p>Ježíšek si ho vyzvedne, až budeš spát.</p>
+        </div>
+      </div>
+
+      <div class="akce">
+        <button class="tlacitko" id="odeslat" type="button">Dát dopis za okno</button>
+        <button class="tlacitko druhotne" id="znovu" type="button" hidden>Přečíst dopis znovu</button>
+      </div>
+    </section>
+
+    <section class="zvyky sirka" aria-labelledby="zvyky-nadpis">
+      <h2 id="zvyky-nadpis">Než přijde Ježíšek</h2>
+      <p class="podnadpis">Na Štědrý den se věští budoucnost. Zkus si dva staré české zvyky.</p>
+
+      <div class="mrizka">
+        <div class="zvyk">
+          <h3>Krájení jablka</h3>
+          <p>Jablko se krájí napříč. Když jádřinec ukáže hvězdičku, čeká tě zdravý a šťastný rok.</p>
+          <div class="jablko-scena" id="jablko" role="button" tabindex="0" aria-label="Rozkrojit jablko">
+            <svg viewBox="0 0 320 170">
+              <defs>
+                <radialGradient id="slupka" cx="38%" cy="35%" r="70%">
+                  <stop offset="0" stop-color="#ff6b5e"/><stop offset=".55" stop-color="#c0282f"/><stop offset="1" stop-color="#7a1218"/>
+                </radialGradient>
+                <g id="rez">
+                  <circle r="58" fill="#b8232a"/>
+                  <circle r="53" fill="#fbf1d0"/>
+                  <circle r="24" fill="#f3e2a6"/>
+                  <g fill="#6b3b14" id="hvezda-seminek">
+                    <ellipse cx="0" cy="-13" rx="4" ry="8"/>
+                    <ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate(72)"/>
+                    <ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate(144)"/>
+                    <ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate(216)"/>
+                    <ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate(288)"/>
+                  </g>
+                  <path d="M0-22 5-6 21-7 8 3 13 19 0 9-13 19-8 3-21-7-5-6z" fill="none" stroke="#d9b65a" stroke-width="1.5"/>
+                </g>
+              </defs>
+              <g class="cele">
+                <path d="M160 40c-8-12-20-14-20-14" stroke="#5a3a1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M162 38c10-18 34-16 38-10-10 12-26 14-38 10z" fill="#4f8a3a"/>
+                <path d="M160 46c-26-14-66-4-66 44 0 40 30 68 52 68 8 0 10-4 14-4s6 4 14 4c22 0 52-28 52-68 0-48-40-58-66-44z" fill="url(#slupka)"/>
+                <ellipse cx="128" cy="76" rx="12" ry="20" fill="#fff" opacity=".25" transform="rotate(-25 128 76)"/>
+              </g>
+              <g class="pulka leva"><use href="#rez" x="160" y="95"/></g>
+              <g class="pulka prava"><use href="#rez" x="160" y="95"/></g>
+              <g class="noz">
+                <rect x="156" y="-40" width="8" height="70" rx="2" fill="#dfe6f0"/>
+                <rect x="154" y="-70" width="12" height="34" rx="4" fill="#5a3a1a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="vysledek" id="jablko-vysledek" aria-live="polite">Ťukni na jablko.</div>
+          <button class="tlacitko druhotne" id="jablko-znovu" type="button" hidden>Vzít další jablko</button>
+        </div>
+
+        <div class="zvyk">
+          <h3>Lodičky ze skořápek</h3>
+          <p>Do půlek ořechových skořápek se vloží svíčky a pustí se na vodu. Lodička, která zůstane u kraje, zůstane doma. Ta, co dopluje doprostřed, vyrazí do světa.</p>
+          <div class="lavor" id="lavor" aria-hidden="true"></div>
+          <div class="vysledek" id="lodicky-vysledek" aria-live="polite">Čtyři lodičky čekají u kraje.</div>
+          <button class="tlacitko" id="pustit" type="button">Pustit lodičky</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sirka">
+    <p class="velke">Veselé Vánoce a šťastný nový rok <span id="novy-rok">2027</span></p>
+    <p>Kdo na Štědrý den vydrží do večera bez jídla, uvidí zlaté prasátko.</p>
+  </footer>
+</div>
+
+<button id="prasatko" type="button" aria-label="Zlaté prasátko" hidden>
+  <svg viewBox="0 0 88 64">
+    <defs><linearGradient id="zlato-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#e6b850"/><stop offset="1" stop-color="#a87418"/></linearGradient></defs>
+    <path d="M22 22c-6-8-2-16 6-14 4 1 8 6 6 12" fill="#fff6d0" opacity=".85"/>
+    <path d="M36 16c-2-10 6-14 12-10 4 3 2 10-2 12" fill="#fff6d0" opacity=".85"/>
+    <ellipse cx="44" cy="38" rx="30" ry="20" fill="url(#zlato-g)"/>
+    <circle cx="72" cy="34" r="12" fill="url(#zlato-g)"/>
+    <ellipse cx="81" cy="36" rx="5" ry="4.5" fill="#d79a2c"/>
+    <circle cx="80" cy="35" r="1" fill="#7a4e0c"/><circle cx="83" cy="35" r="1" fill="#7a4e0c"/>
+    <circle cx="73" cy="29" r="1.8" fill="#4a2f05"/>
+    <path d="M66 22l4-8 5 9z" fill="#d79a2c"/>
+    <rect x="26" y="52" width="6" height="9" rx="2" fill="#c08a26"/><rect x="52" y="52" width="6" height="9" rx="2" fill="#c08a26"/>
+    <path d="M14 36c-6-2-6 6-1 5" fill="none" stroke="#c08a26" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+</button>
+
+<div class="ovladani">
+  <label for="hustota">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
+    <span class="sr" hidden>Hustota sněžení</span>
+    <input id="hustota" type="range" min="0" max="3" step="0.1" value="1" aria-label="Hustota sněžení">
+  </label>
+  <button id="zvuk" type="button" aria-label="Vypnout zvuk" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5c0 5-2 7-2 9h14c0-2-2-4-2-9a5 5 0 0 0-5-5z"/><path d="M10 20a2 2 0 0 0 4 0"/><path id="zvuk-skrt" d="M3 3l18 18" hidden/></svg>
+  </button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   TADY SI UPRAV DOPIS
+   ========================================================= */
+const DOPIS = {
+  podpis: "kamarád",        // jméno pod dopisem, např. "Matýsek"
+  // dulezitost: 1–3 hvězdičky, odkaz a poznamka jsou nepovinné
+  darky: [
+    { nazev: "Sáňky, co pořádně jedou", poznamka: "nejlíp červené", dulezitost: 3 },
+    { nazev: "Velkou stavebnici s hradem", dulezitost: 3 },
+    { nazev: "Knížku o vesmíru a planetách", dulezitost: 2 },
+    { nazev: "Teplé rukavice na koulování", dulezitost: 2 },
+    { nazev: "Hromadu sněhu na Štědrý den", poznamka: "aby šel postavit sněhulák", dulezitost: 1 },
+  ],
+};
+/* ========================================================= */
+
+(() => {
+  const omezitPohyb = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- Dopis ---------- */
+  $("#podpis").textContent = DOPIS.podpis;
+  const ol = $("#prani");
+  DOPIS.darky.forEach((d, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.className = "polozka"; btn.type = "button";
+    btn.setAttribute("aria-label", `Přání ${i + 1}: ${d.nazev}`);
+    const cislo = document.createElement("span"); cislo.className = "cislo"; cislo.textContent = (i + 1) + ".";
+    const nazev = document.createElement("span"); nazev.className = "nazev";
+    nazev.textContent = d.nazev;
+    if (d.poznamka) { const p = document.createElement("span"); p.className = "poznamka"; p.textContent = "(" + d.poznamka + ")"; nazev.appendChild(p); }
+    const hv = document.createElement("span"); hv.className = "hvezdy";
+    const n = Math.max(0, Math.min(3, d.dulezitost || 0));
+    hv.textContent = "★".repeat(n); hv.setAttribute("aria-label", n ? `důležitost ${n} ze 3` : "");
+    btn.append(cislo, nazev, hv);
+    li.appendChild(btn);
+    if (d.odkaz) {
+      const a = document.createElement("a"); a.href = d.odkaz; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "ukázka"; a.style.gridColumn = "2"; a.style.fontSize = ".8em";
+      li.appendChild(a);
+    }
+    btn.addEventListener("click", (e) => {
+      li.classList.remove("svitici"); void li.offsetWidth; li.classList.add("svitici");
+      cinknout(0.6 + n * 0.15);
+      const r = nazev.getBoundingClientRect();
+      snih.vybuch(r.left + Math.min(r.width, 200) / 2, r.top + r.height / 2, 18, true);
+    });
+    ol.appendChild(li);
+  });
+
+  const ted = new Date();
+  $("#datum").textContent = ted.toLocaleDateString("cs-CZ", { day: "numeric", month: "long", year: "numeric" });
+
+  /* ---------- Odpočet ---------- */
+  function odpocet() {
+    const d = new Date();
+    let cil = new Date(d.getFullYear(), 11, 24);
+    const dnes = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (dnes > cil) cil = new Date(d.getFullYear() + 1, 11, 24);
+    const dny = Math.round((cil - dnes) / 86400000);
+    $("#rok").textContent = cil.getFullYear();
+    $("#novy-rok").textContent = cil.getFullYear() + 1;
+    const box = $("#odpocet");
+    if (dny === 0) { box.innerHTML = "<strong>Dnes je Štědrý den!</strong>"; return; }
+    $("#dny").textContent = dny;
+    $("#dny-slovo").textContent = dny === 1 ? "den" : (dny >= 2 && dny <= 4 ? "dny" : "dní");
+  }
+  odpocet();
+
+  /* ---------- Zvuk (zvoneček) ---------- */
+  let zvukZapnuty = true, ctx = null;
+  function audio() {
+    if (!zvukZapnuty) return null;
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); }
+    catch (e) { return null; }
+    return ctx;
+  }
+  function cinknout(sila = 1, zakladni = 1320) {
+    const a = audio(); if (!a) return;
+    const t = a.currentTime;
+    [1, 2.76, 5.4, 8.93].forEach((m, i) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = "sine"; o.frequency.value = zakladni * m;
+      const v = 0.12 * sila / (i + 1);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6 / (i * 0.6 + 1));
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 1.8);
+    });
+  }
+  function zvonecek() {
+    [0, 140, 280, 520, 660].forEach((ms, i) => setTimeout(() => cinknout(0.8, [1320, 1568, 1760, 1568, 2093][i]), ms));
+  }
+  $("#zvuk").addEventListener("click", () => {
+    zvukZapnuty = !zvukZapnuty;
+    $("#zvuk").setAttribute("aria-pressed", String(zvukZapnuty));
+    $("#zvuk").setAttribute("aria-label", zvukZapnuty ? "Vypnout zvuk" : "Zapnout zvuk");
+    $("#zvuk-skrt").hidden = zvukZapnuty;
+    if (zvukZapnuty) cinknout(.6);
+  });
+
+  /* ---------- Toast ---------- */
+  let toastT;
+  function toast(text) {
+    const t = $("#toast"); t.textContent = text; t.classList.add("vidim");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("vidim"), 3800);
+  }
+
+  /* ---------- Sněžení ---------- */
+  const snih = (() => {
+    const c = $("#snih"), g = c.getContext("2d");
+    let W = 0, H = 0, dpr = 1, vlocky = [], hustota = 1;
+    let vitr = 0, cilVitr = 0;
+    const ukaz = { x: -999, y: -999, px: -999, vx: 0, aktivni: false };
+
+    function velikost() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      doplnit();
+    }
+    function nova(y) {
+      const z = Math.random() * 0.75 + 0.25;
+      return {
+        x: Math.random() * W, y: y ?? Math.random() * H,
+        z, r: 0.8 + z * 2.6, vx: 0, vy: 0,
+        faze: Math.random() * Math.PI * 2,
+        krystal: z > 0.85 && Math.random() < 0.35,
+        rot: Math.random() * Math.PI, extra: false, zivot: 0,
+      };
+    }
+    function cilovyPocet() { return Math.round((W * H) / 9000 * hustota * (omezitPohyb ? 0.35 : 1)); }
+    function doplnit() {
+      const n = cilovyPocet();
+      let zakladni = vlocky.filter(v => !v.extra).length;
+      while (zakladni < n) { vlocky.push(nova()); zakladni++; }
+      if (zakladni > n) {
+        let nadbytek = zakladni - n;
+        vlocky = vlocky.filter(v => v.extra || nadbytek-- <= 0);
+      }
+    }
+    function vybuch(x, y, kolik = 40, zlate = false) {
+      if (omezitPohyb) kolik = Math.round(kolik / 3);
+      for (let i = 0; i < kolik; i++) {
+        const v = nova(y), u = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5;
+        v.x = x; v.y = y; v.vx = Math.cos(u) * s; v.vy = Math.sin(u) * s - 2;
+        v.extra = true; v.zlate = zlate && Math.random() < .6; v.zivot = 1;
+        vlocky.push(v);
+      }
+    }
+    function krystal(v) {
+      g.save(); g.translate(v.x, v.y); g.rotate(v.rot);
+      g.strokeStyle = g.fillStyle; g.lineWidth = 0.9; g.beginPath();
+      const L = v.r * 2.4;
+      for (let i = 0; i < 6; i++) {
+        g.moveTo(0, 0); g.lineTo(0, L);
+        g.moveTo(0, L * .55); g.lineTo(L * .25, L * .75);
+        g.moveTo(0, L * .55); g.lineTo(-L * .25, L * .75);
+        g.rotate(Math.PI / 3);
+      }
+      g.stroke(); g.restore();
+    }
+    let posledni = performance.now();
+    function krok(t) {
+      const dt = Math.min(2.5, (t - posledni) / 16.67); posledni = t;
+      cilVitr *= 0.985;
+      vitr += (cilVitr - vitr) * 0.04 * dt;
+      g.clearRect(0, 0, W, H);
+      for (let i = vlocky.length - 1; i >= 0; i--) {
+        const v = vlocky[i];
+        v.faze += 0.01 * dt;
+        let ax = Math.sin(v.faze + v.z * 3) * 0.25 * v.z + vitr * v.z;
+        let ay = 0.35 + v.z * 1.1;
+        if (ukaz.aktivni) {
+          const dx = v.x - ukaz.x, dy = v.y - ukaz.y, d2 = dx * dx + dy * dy, R = 110 * v.z;
+          if (d2 < R * R && d2 > 1) {
+            const d = Math.sqrt(d2), f = (1 - d / R) * 3.2;
+            v.vx += dx / d * f * 0.35 * dt; v.vy += dy / d * f * 0.35 * dt;
+          }
+        }
+        v.vx *= Math.pow(0.92, dt); v.vy *= Math.pow(0.92, dt);
+        v.x += (ax + v.vx) * dt; v.y += (ay + v.vy) * dt;
+        v.rot += 0.004 * dt * (v.z + .2);
+        if (v.x < -20) v.x = W + 20; else if (v.x > W + 20) v.x = -20;
+        if (v.y > H + 10) {
+          if (v.extra) { vlocky.splice(i, 1); continue; }
+          v.y = -10; v.x = Math.random() * W;
+        }
+        if (v.y < -60 && v.extra) { vlocky.splice(i, 1); continue; }
+        const alfa = 0.35 + v.z * 0.6;
+        g.fillStyle = v.zlate ? `rgba(246,217,140,${alfa})` : `rgba(242,245,251,${alfa})`;
+        if (v.krystal) krystal(v);
+        else { g.beginPath(); g.arc(v.x, v.y, v.r, 0, Math.PI * 2); g.fill(); }
+      }
+      requestAnimationFrame(krok);
+    }
+
+    addEventListener("pointermove", (e) => {
+      if (ukaz.px > -999) {
+        const dx = e.clientX - ukaz.px;
+        cilVitr = Math.max(-6, Math.min(6, cilVitr + dx * 0.025));
+      }
+      ukaz.px = e.clientX; ukaz.x = e.clientX; ukaz.y = e.clientY; ukaz.aktivni = true;
+    }, { passive: true });
+    addEventListener("pointerleave", () => { ukaz.aktivni = false; ukaz.px = -999; });
+    addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") { ukaz.aktivni = false; ukaz.px = -999; } });
+    addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a, input, .dopis, .zvyk, .ovladani, [role=button]")) return;
+      vybuch(e.clientX, e.clientY, 45);
+      cinknout(.35, 1760 + Math.random() * 600);
+    });
+    addEventListener("resize", velikost);
+    velikost(); requestAnimationFrame(krok);
+
+    return {
+      vybuch,
+      setHustota(h) { hustota = h; doplnit(); },
+      fouknout(s) { cilVitr = s; },
+    };
+  })();
+
+  $("#hustota").addEventListener("input", (e) => snih.setHustota(parseFloat(e.target.value)));
+
+  /* ---------- Vesnice ---------- */
+  function vesnice() {
+    const c = $("#vesnice"), g = c.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = c.clientWidth, H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let semeno = 7;
+    const rnd = () => (semeno = (semeno * 16807) % 2147483647) / 2147483647;
+
+    // hvězdy
+    for (let i = 0; i < 40; i++) {
+      g.fillStyle = `rgba(255,255,255,${0.2 + rnd() * 0.5})`;
+      g.beginPath(); g.arc(rnd() * W, rnd() * H * 0.45, rnd() * 1.2 + .3, 0, 7); g.fill();
+    }
+    // Betlémská hvězda
+    const hx = W * 0.8, hy = H * 0.16;
+    const zare = g.createRadialGradient(hx, hy, 0, hx, hy, 46);
+    zare.addColorStop(0, "rgba(246,217,140,.9)"); zare.addColorStop(1, "rgba(246,217,140,0)");
+    g.fillStyle = zare; g.beginPath(); g.arc(hx, hy, 46, 0, 7); g.fill();
+    g.fillStyle = "#fff6d0"; g.beginPath();
+    for (let i = 0; i < 8; i++) { const u = i * Math.PI / 4, r = i % 2 ? 4 : 16; g.lineTo(hx + Math.sin(u) * r, hy - Math.cos(u) * r); }
+    g.closePath(); g.fill();
+    g.strokeStyle = "rgba(246,217,140,.35)"; g.lineWidth = 1.5; g.beginPath();
+    g.moveTo(hx - 12, hy + 10); g.quadraticCurveTo(hx - 60, hy + 40, hx - 140, hy + 50); g.stroke();
+
+    // vzdálený kopec
+    g.fillStyle = "#3a5288";
+    g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W; x += 10) g.lineTo(x, H * 0.62 + Math.sin(x / W * 5 + 1) * H * 0.07);
+    g.lineTo(W, H); g.fill();
+
+    const zemY = (x) => H * 0.8 + Math.sin(x / W * 3.2) * H * 0.05;
+
+    function smrk(x, y, v) {
+      g.fillStyle = "#0f2a2a";
+      for (let i = 0; i < 3; i++) {
+        const w = v * (0.55 - i * 0.12), yy = y - i * v * 0.28;
+        g.beginPath(); g.moveTo(x - w, yy); g.lineTo(x, yy - v * 0.45); g.lineTo(x + w, yy); g.fill();
+        g.fillStyle = "#e9eef8"; g.beginPath(); g.moveTo(x - w * .5, yy - v * .2); g.lineTo(x, yy - v * .45); g.lineTo(x + w * .45, yy - v * .22); g.fill();
+        g.fillStyle = "#0f2a2a";
+      }
+    }
+    function okno(x, y, w, h) {
+      g.fillStyle = "#f6c95c"; g.fillRect(x, y, w, h);
+      g.fillStyle = "rgba(246,201,92,.25)"; g.fillRect(x - 3, y - 3, w + 6, h + 6);
+      g.fillStyle = "#3a2410"; g.fillRect(x + w / 2 - .5, y, 1, h); g.fillRect(x, y + h / 2 - .5, w, 1);
+    }
+    function chaloupka(x, w) {
+      const y = zemY(x + w / 2), h = w * 0.55;
+      g.fillStyle = "#1b2440"; g.fillRect(x, y - h, w, h);
+      g.fillStyle = "#e9eef8";
+      g.beginPath(); g.moveTo(x - 5, y - h + 2); g.lineTo(x + w / 2, y - h - w * 0.5); g.lineTo(x + w + 5, y - h + 2); g.fill();
+      g.fillStyle = "#1b2440"; g.fillRect(x + w * 0.7, y - h - w * 0.45, w * 0.1, w * 0.25);
+      const n = w > 50 ? 2 : 1;
+      for (let i = 0; i < n; i++) if (rnd() > .15) okno(x + w * (n === 1 ? .38 : .2 + i * .42), y - h * .7, w * .2, h * .32);
+    }
+    function kostel(x) {
+      const y = zemY(x), w = 62, h = 50;
+      g.fillStyle = "#1b2440"; g.fillRect(x, y - h, w, h);
+      g.fillStyle = "#e9eef8"; g.beginPath(); g.moveTo(x - 4, y - h + 2); g.lineTo(x + w / 2, y - h - 26); g.lineTo(x + w + 4, y - h + 2); g.fill();
+      const tx = x - 18, tw = 26, th = 92;
+      g.fillStyle = "#1b2440"; g.fillRect(tx, y - th, tw, th);
+      // cibulová báň
+      const cx = tx + tw / 2, cy = y - th;
+      g.beginPath(); g.moveTo(tx - 2, cy);
+      g.bezierCurveTo(tx - 8, cy - 14, cx - 4, cy - 20, cx, cy - 32);
+      g.bezierCurveTo(cx + 4, cy - 20, tx + tw + 8, cy - 14, tx + tw + 2, cy);
+      g.fill();
+      g.fillStyle = "#e9eef8"; g.beginPath(); g.moveTo(tx + 2, cy - 4); g.bezierCurveTo(tx, cy - 14, cx - 4, cy - 18, cx, cy - 30); g.bezierCurveTo(cx - 2, cy - 18, tx + 6, cy - 12, tx + 2, cy - 4); g.fill();
+      g.strokeStyle = "#e6b850"; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy - 32); g.lineTo(cx, cy - 46); g.moveTo(cx - 5, cy - 41); g.lineTo(cx + 5, cy - 41); g.stroke();
+      okno(cx - 4, y - th + 18, 8, 14);
+      g.fillStyle = "#f6c95c"; g.beginPath(); g.arc(x + w / 2, y - 22, 7, Math.PI, 0); g.lineTo(x + w / 2 + 7, y - 6); g.lineTo(x + w / 2 - 7, y - 6); g.fill();
+    }
+
+    const sirka = W;
+    let x = -10;
+    const kostelX = sirka * 0.46;
+    while (x < sirka + 20) {
+      if (Math.abs(x - kostelX) < 70) { x = kostelX + 80; continue; }
+      if (rnd() < 0.35) { smrk(x + 12, zemY(x + 12) + 2, 30 + rnd() * 30); x += 22 + rnd() * 10; }
+      else { const w = 40 + rnd() * 26; chaloupka(x, w); x += w + 10 + rnd() * 26; }
+    }
+    kostel(kostelX);
+
+    // sněhová pokrývka
+    g.fillStyle = "#e9eef8";
+    g.beginPath(); g.moveTo(0, H);
+    for (let xx = 0; xx <= W; xx += 6) g.lineTo(xx, zemY(xx));
+    g.lineTo(W, H); g.fill();
+    g.fillStyle = "rgba(160,180,215,.45)";
+    g.beginPath(); g.moveTo(0, H);
+    for (let xx = 0; xx <= W; xx += 6) g.lineTo(xx, zemY(xx) + 14 + Math.sin(xx / 40) * 4);
+    g.lineTo(W, H); g.fill();
+  }
+  vesnice();
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(vesnice, 150); });
+
+  /* ---------- Odeslání dopisu ---------- */
+  const sekce = $("#dopis-sekce");
+  $("#odeslat").addEventListener("click", () => {
+    sekce.classList.add("odeslano");
+    $("#odeslat").hidden = true;
+    snih.fouknout(5);
+    zvonecek();
+    setTimeout(() => {
+      $("#dopis").hidden = true;
+      $("#po-odeslani").hidden = false;
+      $("#znovu").hidden = false;
+      const r = $("#po-odeslani").getBoundingClientRect();
+      snih.vybuch(r.left + r.width / 2, r.top, 60, true);
+      toast("Ježíšek dopis dostane. Zvoneček už cinká!");
+    }, omezitPohyb ? 200 : 3400);
+  });
+  $("#znovu").addEventListener("click", () => {
+    sekce.classList.remove("odeslano");
+    $("#dopis").hidden = false;
+    $("#po-odeslani").hidden = true;
+    $("#znovu").hidden = true;
+    $("#odeslat").hidden = false;
+  });
+
+  /* ---------- Krájení jablka ---------- */
+  const prani = [
+    "Hvězdička! Celý rok budeš zdravý a veselý.",
+    "Hvězdička! Čeká tě rok plný štěstí a kamarádů.",
+    "Hvězdička! Příští rok se ti splní, na co myslíš.",
+    "Krásná pěticípá hvězda. Rodina bude pohromadě a zdravá.",
+  ];
+  const jablko = $("#jablko");
+  let rozkrojeno = false;
+  function rozkrojit() {
+    if (rozkrojeno) return;
+    rozkrojeno = true;
+    jablko.classList.add("krajim");
+    setTimeout(() => {
+      jablko.classList.remove("krajim");
+      jablko.classList.add("rozkrojeno");
+      cinknout(.7, 1568);
+      $("#jablko-vysledek").textContent = prani[Math.floor(Math.random() * prani.length)];
+      $("#jablko-znovu").hidden = false;
+      jablko.setAttribute("aria-label", "Jablko je rozkrojené");
+    }, omezitPohyb ? 0 : 380);
+  }
+  jablko.addEventListener("click", rozkrojit);
+  jablko.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); rozkrojit(); } });
+  $("#jablko-znovu").addEventListener("click", () => {
+    rozkrojeno = false; jablko.classList.remove("rozkrojeno");
+    $("#jablko-vysledek").textContent = "Ťukni na jablko.";
+    $("#jablko-znovu").hidden = true;
+    jablko.setAttribute("aria-label", "Rozkrojit jablko");
+  });
+
+  /* ---------- Lodičky ---------- */
+  const lavor = $("#lavor");
+  const barvy = ["#c0282f", "#e6b850", "#4f8a3a", "#6c8fd6"];
+  const jmena = ["červená", "zlatá", "zelená", "modrá"];
+  const lodSvg = (b) => `<svg viewBox="0 0 38 46"><path class="plamen" d="M19 3c3 4 4 7 0 11-4-4-3-7 0-11z" fill="#ffd36b"/><rect x="16.5" y="13" width="5" height="15" rx="1" fill="${b}"/><path d="M2 28c0 8 8 14 17 14s17-6 17-14z" fill="#7a4a22"/><path d="M5 31c4 3 9 4 14 4s10-1 14-4" stroke="#4e2c10" stroke-width="1.4" fill="none"/></svg>`;
+  const lode = barvy.map((b, i) => {
+    const el = document.createElement("div"); el.className = "lodicka"; el.innerHTML = lodSvg(b);
+    lavor.appendChild(el);
+    return { el, x: 0, y: 0, vx: 0, vy: 0, i };
+  });
+  function rozmer() { return { w: lavor.clientWidth, h: lavor.clientHeight }; }
+  function nakraj() {
+    const { w, h } = rozmer();
+    lode.forEach((l, i) => {
+      const u = Math.PI / 4 + i * Math.PI / 2;
+      l.x = w / 2 + Math.cos(u) * (w / 2 - 32); l.y = h / 2 + Math.sin(u) * (h / 2 - 28);
+      l.vx = l.vy = 0; kresli(l);
+    });
+  }
+  function kresli(l) { l.el.style.transform = `translate(${l.x}px, ${l.y}px)`; }
+  let plaveme = false;
+  function pustit() {
+    if (plaveme) return; plaveme = true;
+    nakraj();
+    $("#pustit").disabled = true;
+    $("#lodicky-vysledek").textContent = "Lodičky plují…";
+    const { w, h } = rozmer();
+    lode.forEach(l => {
+      const kStredu = Math.atan2(h / 2 - l.y, w / 2 - l.x) + (Math.random() - .5) * 1.4;
+      const s = 0.6 + Math.random() * 2.2;
+      l.vx = Math.cos(kStredu) * s; l.vy = Math.sin(kStredu) * s * 0.75;
+    });
+    const start = performance.now();
+    function tik(t) {
+      const { w, h } = rozmer();
+      lode.forEach(l => {
+        l.vx += (Math.random() - .5) * 0.08; l.vy += (Math.random() - .5) * 0.06;
+        l.vx *= 0.985; l.vy *= 0.985;
+        l.x += l.vx; l.y += l.vy;
+        const nx = (l.x - w / 2) / (w / 2 - 30), ny = (l.y - h / 2) / (h / 2 - 26);
+        const d = Math.hypot(nx, ny);
+        if (d > 1) { l.x = w / 2 + nx / d * (w / 2 - 30); l.y = h / 2 + ny / d * (h / 2 - 26); l.vx *= -.4; l.vy *= -.4; }
+        kresli(l);
+      });
+      if (t - start < (omezitPohyb ? 300 : 5200)) requestAnimationFrame(tik);
+      else hotovo();
+    }
+    requestAnimationFrame(tik);
+  }
+  function hotovo() {
+    const { w, h } = rozmer();
+    const doma = [], svet = [];
+    lode.forEach(l => {
+      const d = Math.hypot((l.x - w / 2) / (w / 2), (l.y - h / 2) / (h / 2));
+      (d > 0.62 ? doma : svet).push(jmena[l.i]);
+    });
+    let t;
+    if (!svet.length) t = "Všechny lodičky zůstaly u kraje. Příští rok budete všichni spolu doma.";
+    else if (!doma.length) t = "Všechny lodičky vypluly. Čeká vás rok plný výletů!";
+    else t = `Do světa vyplouvá ${svet.join(" a ")}, doma zůstává ${doma.join(" a ")}.`;
+    $("#lodicky-vysledek").textContent = t;
+    $("#pustit").disabled = false; $("#pustit").textContent = "Pustit znovu";
+    plaveme = false; cinknout(.6, 1320);
+  }
+  nakraj();
+  addEventListener("resize", () => { if (!plaveme) nakraj(); });
+  $("#pustit").addEventListener("click", pustit);
+
+  /* ---------- Zlaté prasátko ---------- */
+  const prasatko = $("#prasatko");
+  function vypustitPrasatko() {
+    if (omezitPohyb) return;
+    prasatko.hidden = false;
+    prasatko.classList.remove("leti"); void prasatko.offsetWidth; prasatko.classList.add("leti");
+  }
+  prasatko.addEventListener("animationend", () => { prasatko.hidden = true; setTimeout(vypustitPrasatko, 45000 + Math.random() * 30000); });
+  prasatko.addEventListener("click", () => {
+    const r = prasatko.getBoundingClientRect();
+    snih.vybuch(r.left + r.width / 2, r.top + r.height / 2, 70, true);
+    zvonecek();
+    toast("Viděl jsi zlaté prasátko! Bude se ti dařit.");
+    prasatko.hidden = true; prasatko.classList.remove("leti");
+    setTimeout(vypustitPrasatko, 60000);
+  });
+  setTimeout(vypustitPrasatko, 20000);
+})();
+</script>
+</body>
+</html>
